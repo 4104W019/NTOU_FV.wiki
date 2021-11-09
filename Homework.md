@@ -18,5 +18,6 @@ See Page 50.
 * 無效指標，不能crash，要能判斷
 * 非常長的字串
 
-
-
+## 問題:
+就經驗上，C沒有可以提供檢查指標的API.
+https://stackoverflow.com/questions/1576300/checking-if-a-pointer-is-allocated-memory-or-not
