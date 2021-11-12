@@ -85,39 +85,27 @@ void FormalVerification::HW3_stress_test()
 
     QCOMPARE(except, http_get.testStressTesting((char *) path.toLocal8Bit().data(), path_len));
 }
-
-
 ```
+
+程式測式項目
+* 空指標
+* 長度為0
+* 最小輸入
+* 最大輸入
+* 有效值
+* 無效值
 
 ## 執行輸出
 
 
 >Homework $ ./Homework
 ```
-********* Start testing of FormalVerification *********
-Config: Using QtTest library 5.12.8, Qt 5.12.8 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 9.3.0)
-PASS   : FormalVerification::initTestCase()
-Now Test: (Zero length) input : epect: -1
-PASS   : FormalVerification::HW3_stress_test(Zero length)
-Now Test: (Min) input :/ epect: 0
-PASS   : FormalVerification::HW3_stress_test(Min)
-Now Test: (standard) input :/index.html epect: 0
-PASS   : FormalVerification::HW3_stress_test(standard)
-Now Test: (Max) input :XXXXXXXXXXXXXXXXXXXXXXXX epect: -1
-PASS   : FormalVerification::HW3_stress_test(Max)
-PASS   : FormalVerification::cleanupTestCase()
-Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
-********* Finished testing of FormalVerification *********
+PASS   : FormalVerification::HW3_stress_test(現在測式:(  空指標), 輸入字串:(null), 輸入長度(0), 期望輸出(-1) 實際輸出(-1))
+PASS   : FormalVerification::HW3_stress_test(現在測式:( 長度為0), 輸入字串:(), 輸入長度(0), 期望輸出(-1) 實際輸出(-1))
+PASS   : FormalVerification::HW3_stress_test(現在測式:( 最小輸入), 輸入字串:(/), 輸入長度(1), 期望輸出(0) 實際輸出(0))
+PASS   : FormalVerification::HW3_stress_test(現在測式:( 最大輸入), 輸入字串:(XXXXXXXXXXXXXXXXXXXXXXXXXX), 輸入長度(26), 期望輸出(-1) 實際輸出(-1))
+PASS   : FormalVerification::HW3_stress_test(現在測式:(  有效值), 輸入字串:(/index.html), 輸入長度(11), 期望輸出(0) 實際輸出(0))
+PASS   : FormalVerification::HW3_stress_test(現在測式:(  無效值), 輸入字串:(/unkown.html), 輸入長度(12), 期望輸出(-1) 實際輸出(-1))
 ```
 
-##空指標測式
->
-test case 1
-Input values: inputNumber Zero length
-Expected result: "-1"
-Test program's result: "-1"
-Edge-Pair Coverage: (1,2,3),(2,3,9)
-
 ## Coverage Report
-
-## Test-Case
