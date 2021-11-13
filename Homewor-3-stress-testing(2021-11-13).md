@@ -4,6 +4,7 @@
 ## 待測程式
 
 ```c++
+
 static int http_get(int s, char *path, int path_len)
 {
         int fd, len;
@@ -32,7 +33,10 @@ not_found:
         http_puts(s, "HTTP/1.1 404 Not Found\r\n\r\n");
         return -1;
 }
-
+/*
+ *  Parsring @url and feedback HTTP header/bodys to @stderr.
+ *  Return 0 success, -1 failure.
+ */
 #define MAX_PATH_LEN    24
 int StressTesting::testStressTesting(char *url, int path_len)
 {
@@ -46,12 +50,12 @@ int StressTesting::testStressTesting(char *url, int path_len)
     return http_get(2 /* @stderr */, path, path_len);
 }
 
+
 ```
 
 ## 測式程式
 
 ```C++
-
 void FormalVerification::HW3_stress_test_data()
 {
     struct patten{
@@ -59,32 +63,47 @@ void FormalVerification::HW3_stress_test_data()
         const char *path;
         int except;
     } ps [] = {
-        {"Zero length", "", -1},
-        {"Min", "/", 0},
-        {"standard","/index.html", 0},
-        {"Max","XXXXXXXXXXXXXXXXXXXXXXXX", -1},
+        {"空指標", NULL, -1},
+        {"長度為0", "", -1},
+        {"最小輸入", "/", 0},
+        {"最大輸入","XXXXXXXXXXXXXXXXXXXXXXXXXX", -1},
+        {"有效值","/index.html", 0},
+        {"無效值","/unkown.html", -1},
         {NULL, NULL, 0}
     }, *p = ps;
 
-    QTest::addColumn<QString>("path");
-    QTest::addColumn<int>("path_len");
+
+    QTest::addColumn<int>("result");
     QTest::addColumn<int>("except");
 
-    for (; p->desc != NULL; p++)
-        QTest::newRow(p->desc)    << p->path   << (int)strlen(p->path) << p->except;
+    StressTesting http_get;
 
+    for (; p->desc != nullptr; p++) {
+        int len = p->path == nullptr ? 0:static_cast<int>(strlen(p->path));
+        int ret;
+
+        ret = http_get.testStressTesting((char *)p->path,len);
+
+        QString descriptions = QString("現在測式:(%1), 輸入字串:(%2), 輸入長度(%3), 期望輸出(%4) 實際輸出(%5)")
+            .arg(QString(p->desc), +5, QLatin1Char(' '))
+            .arg(p->path==nullptr?"null":p->path)
+            .arg(len)
+            .arg(p->except)
+            .arg(ret);
+        QTest::newRow(descriptions.toStdString().c_str()) << ret << p->except;
+    }
 }
 void FormalVerification::HW3_stress_test()
 {
-    QFETCH(QString, path);
-    QFETCH(int, path_len);
+    QFETCH(int, result);
     QFETCH(int, except);
 
-    StressTesting http_get;
-    printf("Now Test: (%s) input :%s epect: %d\n", QTest::currentDataTag(), path.toLocal8Bit().data(), except);
-
-    QCOMPARE(except, http_get.testStressTesting((char *) path.toLocal8Bit().data(), path_len));
+    QCOMPARE(except,result);
 }
+
+QTEST_APPLESS_MAIN(FormalVerification)
+
+
 ```
 
 程式測式項目
