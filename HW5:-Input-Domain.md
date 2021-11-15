@@ -418,5 +418,5 @@ PASS   : Testing::HW5_test(5-2)Combinatorial, input(2,101), expect(6) actual out
 ---
 
 ## 5. Coverage Report
-![](./pics/2021-11-15-23-48-40.png)
+![](../../..HW5/Doc/pics/2021-11-15-23-48-40.png)
 ---
