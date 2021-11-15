@@ -418,6 +418,6 @@ PASS   : Testing::HW5_test(5-2)Combinatorial, input(2,101), expect(6) actual out
 ---
 
 ## 5. Coverage Report
-![](../../HW5/Doc/pics/2021-11-15-23-48-40.png)
+![](https://github.com/4104W019/NTOU_FV/blob/master/Homework/HW5/Doc/pics/2021-11-15-23-48-40.png)
 
 ---
