@@ -127,6 +127,36 @@ PASS   : FormalVerification::HW3_stress_test(現在測式:(  有效值), 輸入�
 PASS   : FormalVerification::HW3_stress_test(現在測式:(  無效值), 輸入字串:(/unkown.html), 輸入長度(12), 期望輸出(-1) 實際輸出(-1))
 ```
 
+> 1) Input values: 輸入字串:(null), 輸入長度(0)
+> 2) expected result(正確的結果): -1
+> 3) test program's result: -1
+> 4) criteria analysis: 空指標
+
+> 1) Input values: 輸入字串:(""), 輸入長度(0)
+> 2) expected result(正確的結果): 0
+> 3) test program's result: 0
+> 4) criteria analysis: 長度為0
+
+> 1) Input values: 輸入字串:(/), 輸入長度(1)
+> 2) expected result(正確的結果): -1
+> 3) test program's result: -1
+> 4) criteria analysis: 最小輸入
+
+> 1) Input values: 輸入字串:(XXXXXXXXXXXXXXXXXXXXXXXXXX), 輸入長度(26)
+> 2) expected result(正確的結果): -1
+> 3) test program's result: -1
+> 4) criteria analysis: 最大輸入
+
+> 1) Input values: 輸入字串:(/index.html), 輸入長度(11)
+> 2) expected result(正確的結果): 0
+> 3) test program's result: 0
+> 4) criteria analysis: 有效值
+
+> 1) Input values: 輸入字串:(/unkown.html), 輸入長度(12)
+> 2) expected result(正確的結果): -1
+> 3) test program's result: -1
+> 4) criteria analysis: 無效值
+
 ## Coverage Report
 
 
